@@ -3,8 +3,8 @@ import { CircleMarker, MapContainer, Marker, Popup, Rectangle, TileLayer, useMap
 import L from "leaflet";
 import { Crosshair, LocateFixed, Maximize2, MousePointer2, RefreshCw, Ruler, SquarePen, SplitSquareHorizontal, Upload, Plus, Minus, type LucideIcon } from "lucide-react";
 import { useMapStore } from "../../stores/mapStore";
-import { useRegionStore } from "../../stores/regionStore";
-import type { BaseLayer } from "../../types/domain";
+import { useRegionStore } from '@/features/regions/store';
+import type { BaseLayer } from '@/types/domain';
 
 const tileLayers: Record<BaseLayer, string> = {
   Satellite: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",

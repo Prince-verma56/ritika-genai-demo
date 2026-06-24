@@ -1,9 +1,9 @@
 import type { ReactElement } from "react";
 import { Area, AreaChart, Bar, BarChart, Cell, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import type { ChartBundle, Region } from "../../types/domain";
+import type { ChartBundle, Region } from '@/types/domain';
 import { useAnalysis } from "../../hooks/useAnalysis";
 import { useUiStore } from "../../stores/uiStore";
-import { formatPercent } from "../../utils/formatters";
+import { formatPercent } from '@/utils/formatters';
 import { Badge } from "../shared/Badge";
 import { Card } from "../shared/Card";
 import { Skeleton } from "../shared/Skeleton";

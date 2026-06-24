@@ -1,5 +1,5 @@
-import { api } from "./api";
-import type { Region } from "../types/domain";
+import { api } from "@/services/api";
+import type { Region } from '@/types/domain';
 
 export async function fetchRegions() {
   const { data } = await api.get<Region[]>("/regions");

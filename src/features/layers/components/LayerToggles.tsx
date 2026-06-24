@@ -1,6 +1,7 @@
-import { Layers } from "lucide-react";
-import { useLayerStore } from "../../stores/layerStore";
-import { Badge } from "../shared/Badge";
+import { Layers, CheckCircle2 } from "lucide-react";
+import { useLayerStore } from '@/features/layers/store';
+import { Badge } from "@/components/shared/Badge";
+import { cn } from "@/utils/cn";
 
 export function LayerToggles() {
   const layers = useLayerStore((state) => state.layers);

@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { User } from "../types/domain";
+import type { User } from '@/types/domain';
 
 interface AuthStore {
   user: User | null;

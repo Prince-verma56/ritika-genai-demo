@@ -1,5 +1,5 @@
 import { api } from "./api";
-import type { Project } from "../types/domain";
+import type { Project } from '@/types/domain';
 
 export async function fetchProjects() {
   const { data } = await api.get<Project[]>("/projects");

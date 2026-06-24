@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "react-query";
 import { BrowserRouter } from "react-router-dom";
 import "leaflet/dist/leaflet.css";
 import "./styles.css";
-import { App } from "./App";
+import { App } from '@/app/router/AppRouter';
 
 const queryClient = new QueryClient({
   defaultOptions: {

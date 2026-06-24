@@ -17,13 +17,15 @@ import {
   CheckCircle2,
   AlertCircle,
   AlertTriangle,
-  Info
+  Info,
+  ArrowRight
 } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "react-query";
 import { fetchNotifications, markNotificationAsRead } from "../../services/notifications";
 import { useThemeStore } from "../../stores/themeStore";
 import { useUiStore } from "../../stores/uiStore";
 import { useToastStore } from "../../stores/toastStore";
+import SlideTextButton from "../kokonutui/slide-text-button";
 
 const navLinks = [
   { label: "Home", to: "/", icon: Home },
@@ -82,359 +84,146 @@ export function Navbar() {
   const isDark = mode === "dark";
 
 
+  const isLanding = location.pathname === "/";
+
   return (
     <>
       <header
-        className="sticky top-0 z-[2000] w-full"
+        className={`top-0 z-[2000] w-full ${isLanding ? "absolute" : "sticky"}`}
         style={{
-          background: isDark
+          background: isLanding ? "transparent" : isDark
             ? "rgba(13, 17, 23, 0.82)"
             : "rgba(255, 255, 255, 0.82)",
-          backdropFilter: "saturate(180%) blur(20px)",
-          WebkitBackdropFilter: "saturate(180%) blur(20px)",
-          borderBottom: isDark
+          backdropFilter: isLanding ? "none" : "saturate(180%) blur(20px)",
+          WebkitBackdropFilter: isLanding ? "none" : "saturate(180%) blur(20px)",
+          borderBottom: isLanding ? "none" : isDark
             ? "1px solid rgba(255,255,255,0.06)"
             : "1px solid rgba(0,0,0,0.06)",
         }}
       >
-        <div className="mx-auto flex h-[56px] max-w-[1440px] items-center justify-between px-4 lg:px-6">
+        <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between px-6 lg:px-12">
           {/* ── Left: Logo ── */}
-          <Link to="/" className="flex items-center gap-2.5">
+          <Link to="/" className="flex items-center gap-3">
             <div
-              className="flex h-8 w-8 items-center justify-center rounded-lg"
+              className="flex h-9 w-9 items-center justify-center rounded-xl shadow-[0_0_15px_rgba(37,99,235,0.3)]"
               style={{
-                background: "linear-gradient(135deg, #2563EB, #7C3AED)",
+                background: "linear-gradient(135deg, #3B82F6, #6366F1)",
               }}
             >
-              <Globe className="h-[18px] w-[18px] text-white" strokeWidth={2.2} />
+              <Globe className="h-[20px] w-[20px] text-white" strokeWidth={2.5} />
             </div>
             <span
-              className="text-[17px] font-bold tracking-tight"
+              className="text-[20px] font-bold tracking-tight"
               style={{ fontFamily: "'Space Grotesk', 'Inter', sans-serif" }}
             >
-              <span style={{ color: isDark ? "#f8fafc" : "#0f172a" }}>Geo</span>
+              <span style={{ color: isLanding || isDark ? "#f8fafc" : "#0f172a" }}>Geo</span>
               <span
                 style={{
-                  background: "linear-gradient(135deg, #2563EB, #7C3AED)",
+                  background: "linear-gradient(135deg, #60A5FA, #818CF8)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                 }}
               >
-                Vision
+                Vision AI
               </span>
             </span>
           </Link>
 
           {/* ── Center: Nav Links (desktop) ── */}
-          <nav className="hidden items-center gap-0.5 md:flex">
-            {navLinks.map((link) => {
-              const isActive = location.pathname === link.to;
-              const Icon = link.icon;
-              return (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className="relative flex items-center gap-1.5 rounded-lg px-3 py-[7px] text-[13px] font-medium transition-all duration-200"
-                  style={{
-                    color: isActive
-                      ? isDark
-                        ? "#f8fafc"
-                        : "#0f172a"
-                      : isDark
-                        ? "#8b949e"
-                        : "#64748b",
-                    background: isActive
-                      ? isDark
-                        ? "rgba(255,255,255,0.08)"
-                        : "rgba(0,0,0,0.05)"
-                      : "transparent",
-                  }}
-                  onMouseEnter={(e) => {
-                    if (!isActive) {
-                      (e.currentTarget as HTMLAnchorElement).style.color = isDark
-                        ? "#e5e7eb"
-                        : "#1e293b";
-                      (e.currentTarget as HTMLAnchorElement).style.background = isDark
-                        ? "rgba(255,255,255,0.05)"
-                        : "rgba(0,0,0,0.03)";
-                    }
-                  }}
-                  onMouseLeave={(e) => {
-                    if (!isActive) {
-                      (e.currentTarget as HTMLAnchorElement).style.color = isDark
-                        ? "#8b949e"
-                        : "#64748b";
-                      (e.currentTarget as HTMLAnchorElement).style.background =
-                        "transparent";
-                    }
-                  }}
+          <nav className="hidden items-center gap-6 lg:flex">
+            {isLanding ? (
+              // LANDING PAGE LINKS
+              ["Platform", "Solutions", "Technology", "Regions", "Resources", "Pricing"].map((label) => (
+                <a
+                  key={label}
+                  href={`#${label.toLowerCase()}`}
+                  className="text-[13px] font-medium text-slate-300 hover:text-white transition-colors"
                 >
-                  <Icon className="h-3.5 w-3.5" />
-                  {link.label}
-                  {/* Active indicator dot */}
-                  {isActive && (
-                    <span
-                      className="absolute bottom-0 left-1/2 h-[2px] w-4 -translate-x-1/2 rounded-full"
-                      style={{
-                        background: "linear-gradient(90deg, #2563EB, #7C3AED)",
-                      }}
-                    />
-                  )}
-                </Link>
-              );
-            })}
+                  {label} {['Platform', 'Solutions', 'Resources'].includes(label) && <span className="text-[10px] ml-0.5 opacity-50">▼</span>}
+                </a>
+              ))
+            ) : (
+              // DASHBOARD LINKS
+              navLinks.map((link) => {
+                const isActive = location.pathname === link.to;
+                const Icon = link.icon;
+                return (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    className="relative flex items-center gap-1.5 rounded-lg px-3 py-[7px] text-[13px] font-medium transition-all duration-200"
+                    style={{
+                      color: isActive
+                        ? isDark ? "#f8fafc" : "#0f172a"
+                        : isDark ? "#8b949e" : "#64748b",
+                      background: isActive
+                        ? isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.05)"
+                        : "transparent",
+                    }}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    {link.label}
+                    {isActive && (
+                      <span
+                        className="absolute bottom-0 left-1/2 h-[2px] w-4 -translate-x-1/2 rounded-full"
+                        style={{ background: "linear-gradient(90deg, #2563EB, #7C3AED)" }}
+                      />
+                    )}
+                  </Link>
+                );
+              })
+            )}
           </nav>
 
           {/* ── Right: Actions ── */}
-          <div className="flex items-center gap-1">
-            {/* New Project */}
-            <button
-              onClick={() => setProjectModalOpen(true)}
-              className="hidden items-center gap-1.5 rounded-lg px-3 text-[13px] font-semibold text-white transition-all duration-200 md:inline-flex"
-              style={{
-                height: "32px",
-                background: "linear-gradient(135deg, #2563EB, #7C3AED)",
-                boxShadow: "0 2px 8px rgba(37, 99, 235, 0.25)",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLButtonElement).style.boxShadow =
-                  "0 4px 16px rgba(37, 99, 235, 0.4)";
-                (e.currentTarget as HTMLButtonElement).style.transform =
-                  "translateY(-0.5px)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLButtonElement).style.boxShadow =
-                  "0 2px 8px rgba(37, 99, 235, 0.25)";
-                (e.currentTarget as HTMLButtonElement).style.transform =
-                  "translateY(0)";
-              }}
-            >
-              <Plus className="h-3.5 w-3.5" />
-              New
-            </button>
-
-            {/* Separator */}
-            <div
-              className="mx-1.5 hidden h-4 md:block"
-              style={{
-                width: "1px",
-                background: isDark
-                  ? "rgba(255,255,255,0.08)"
-                  : "rgba(0,0,0,0.08)",
-              }}
-            />
-
-            {/* Notifications */}
-            <div className="relative">
-              <button
-                onClick={() => setNotificationsOpen(!notificationsOpen)}
-                className="relative flex h-8 w-8 items-center justify-center rounded-lg transition-all duration-200"
-                style={{
-                  background: isDark
-                    ? "rgba(255,255,255,0.04)"
-                    : "rgba(0,0,0,0.03)",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.background = isDark
-                    ? "rgba(255,255,255,0.10)"
-                    : "rgba(0,0,0,0.06)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.background = isDark
-                    ? "rgba(255,255,255,0.04)"
-                    : "rgba(0,0,0,0.03)";
-                }}
-                aria-label="Notifications"
-              >
-                <Bell
-                  className="h-4 w-4"
-                  style={{ color: isDark ? "#8b949e" : "#64748b" }}
+          <div className="flex items-center gap-3">
+            {isLanding ? (
+              // LANDING PAGE ACTIONS
+              <div className="hidden lg:flex items-center gap-3">
+                <SlideTextButton
+                  text="Launch Dashboard"
+                  hoverText="Enter Platform →"
+                  href="/dashboard"
+                  variant="primary"
+                  className="h-10 px-5 md:min-w-[180px] text-[13px]"
                 />
-                {unread > 0 && (
-                  <span
-                    className="absolute flex items-center justify-center rounded-full text-[9px] font-bold text-white"
-                    style={{
-                      top: "3px",
-                      right: "3px",
-                      width: "14px",
-                      height: "14px",
-                      background: "linear-gradient(135deg, #EF4444, #F97316)",
-                      boxShadow: "0 2px 4px rgba(239, 68, 68, 0.3)",
-                    }}
-                  >
-                    {unread > 9 ? "9+" : unread}
-                  </span>
-                )}
-              </button>
-
-              {notificationsOpen && (
-                <>
-                  <div className="fixed inset-0 z-[2090]" onClick={() => setNotificationsOpen(false)} />
-                  <div
-                    className="absolute right-0 mt-2 w-80 rounded-xl border shadow-xl p-2 z-[2100] transition-all duration-200"
-                    style={{
-                      background: isDark ? "rgba(18, 24, 38, 0.95)" : "rgba(255, 255, 255, 0.95)",
-                      backdropFilter: "blur(12px)",
-                      borderColor: isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)",
-                      color: isDark ? "#f8fafc" : "#0f172a",
-                    }}
-                  >
-                    <div className="flex items-center justify-between px-3 py-2 border-b mb-2 text-slate-800 dark:text-slate-200" style={{ borderColor: isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)" }}>
-                      <span className="text-xs font-semibold">Notifications</span>
-                      {unread > 0 && (
-                        <button
-                          onClick={() => {
-                            markAllReadMutation.mutate();
-                          }}
-                          className="text-[10px] text-blue-500 hover:text-blue-600 font-medium"
-                        >
-                          Mark all read
-                        </button>
-                      )}
-                    </div>
-                    <div className="max-h-64 overflow-y-auto space-y-1">
-                      {notifications.length === 0 ? (
-                        <div className="text-center py-6 text-xs text-muted">No notifications</div>
-                      ) : (
-                        notifications.map((n) => {
-                          let ItemIcon = Info;
-                          let iconColor = "text-blue-500 bg-blue-500/10";
-                          if (n.type === "success") {
-                            ItemIcon = CheckCircle2;
-                            iconColor = "text-emerald-500 bg-emerald-500/10";
-                          } else if (n.type === "warning") {
-                            ItemIcon = AlertTriangle;
-                            iconColor = "text-amber-500 bg-amber-500/10";
-                          } else if (n.type === "error") {
-                            ItemIcon = AlertCircle;
-                            iconColor = "text-rose-500 bg-rose-500/10";
-                          }
-                          return (
-                            <button
-                              key={n.id}
-                              onClick={() => {
-                                if (!n.isRead) {
-                                  markReadMutation.mutate(n.id);
-                                }
-                              }}
-                              className={`flex w-full items-start gap-2.5 p-2 rounded-lg text-left transition-colors ${!n.isRead ? 'hover:bg-slate-100 dark:hover:bg-white/5 cursor-pointer text-slate-900 dark:text-slate-100' : 'opacity-60 cursor-default text-slate-600 dark:text-slate-400'}`}
-                              disabled={n.isRead}
-                            >
-                              <div className={`p-1.5 rounded-lg shrink-0 ${iconColor}`}>
-                                <ItemIcon className="h-3.5 w-3.5" />
-                              </div>
-                              <div className="flex-1 min-w-0">
-                                <p className={`text-[11px] leading-normal ${!n.isRead ? 'font-semibold' : 'font-normal'}`}>
-                                  {n.message}
-                                </p>
-                                <span className="text-[9px] text-muted block mt-0.5">
-                                  {new Date(n.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                                </span>
-                              </div>
-                              {!n.isRead && (
-                                <span className="h-1.5 w-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0" />
-                              )}
-                            </button>
-                          );
-                        })
-                      )}
-                    </div>
-                  </div>
-                </>
-              )}
-            </div>
-
-
-            {/* Theme Toggle */}
-            <button
-              onClick={toggle}
-              className="flex h-8 w-8 items-center justify-center rounded-lg transition-all duration-200"
-              style={{
-                background: isDark
-                  ? "rgba(255,255,255,0.04)"
-                  : "rgba(0,0,0,0.03)",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLButtonElement).style.background = isDark
-                  ? "rgba(255,255,255,0.10)"
-                  : "rgba(0,0,0,0.06)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLButtonElement).style.background = isDark
-                  ? "rgba(255,255,255,0.04)"
-                  : "rgba(0,0,0,0.03)";
-              }}
-              aria-label="Toggle theme"
-            >
-              {isDark ? (
-                <Sun className="h-4 w-4 text-amber-400" />
-              ) : (
-                <Moon className="h-4 w-4" style={{ color: "#64748b" }} />
-              )}
-            </button>
-
-            {/* Profile */}
-            <Link
-              to="/profile"
-              className="flex h-8 w-8 items-center justify-center rounded-lg transition-all duration-200"
-              style={{
-                background:
-                  location.pathname === "/profile"
-                    ? isDark
-                      ? "rgba(255,255,255,0.10)"
-                      : "rgba(0,0,0,0.06)"
-                    : isDark
-                      ? "rgba(255,255,255,0.04)"
-                      : "rgba(0,0,0,0.03)",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.background = isDark
-                  ? "rgba(255,255,255,0.12)"
-                  : "rgba(0,0,0,0.08)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.background =
-                  location.pathname === "/profile"
-                    ? isDark
-                      ? "rgba(255,255,255,0.10)"
-                      : "rgba(0,0,0,0.06)"
-                    : isDark
-                      ? "rgba(255,255,255,0.04)"
-                      : "rgba(0,0,0,0.03)";
-              }}
-              aria-label="Profile"
-            >
-              <UserCircle
-                className="h-[18px] w-[18px]"
-                style={{
-                  color:
-                    location.pathname === "/profile"
-                      ? isDark
-                        ? "#f8fafc"
-                        : "#0f172a"
-                      : isDark
-                        ? "#8b949e"
-                        : "#64748b",
-                }}
-              />
-            </Link>
+                <SlideTextButton
+                  text="Sign In"
+                  hoverText="Login Now"
+                  href="/login"
+                  variant="outline"
+                  className="h-10 px-5 md:min-w-[120px] text-[13px]"
+                />
+              </div>
+            ) : (
+              // DASHBOARD ACTIONS
+              <>
+                <button
+                  onClick={() => setProjectModalOpen(true)}
+                  className="hidden items-center gap-1.5 rounded-lg px-3 text-[13px] font-semibold text-white transition-all duration-200 md:inline-flex h-[32px]"
+                  style={{ background: "linear-gradient(135deg, #2563EB, #7C3AED)" }}
+                >
+                  <Plus className="h-3.5 w-3.5" /> New
+                </button>
+                <div className="mx-1.5 hidden h-4 md:block w-px bg-white/10" />
+                <button aria-label="Notifications" className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-white/5 hover:bg-white/10 text-slate-400">
+                  <Bell className="h-4 w-4" />
+                </button>
+                <button onClick={toggle} className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/5 hover:bg-white/10 text-slate-400">
+                  {isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
+                </button>
+                <Link to="/profile" className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/5 hover:bg-white/10 text-slate-400">
+                  <UserCircle className="h-[18px] w-[18px]" />
+                </Link>
+              </>
+            )}
 
             {/* Mobile Hamburger */}
             <button
-              className="flex h-8 w-8 items-center justify-center rounded-lg md:hidden"
-              style={{
-                background: isDark
-                  ? "rgba(255,255,255,0.04)"
-                  : "rgba(0,0,0,0.03)",
-              }}
+              className="flex h-8 w-8 items-center justify-center rounded-lg lg:hidden bg-white/5"
               onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle menu"
             >
-              {mobileOpen ? (
-                <X className="h-4 w-4" />
-              ) : (
-                <Menu className="h-4 w-4" />
-              )}
+              {mobileOpen ? <X className="h-4 w-4 text-white" /> : <Menu className="h-4 w-4 text-white" />}
             </button>
           </div>
         </div>

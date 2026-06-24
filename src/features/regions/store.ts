@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Region, Season } from "../types/domain";
+import type { Region, Season } from '@/types/domain';
 
 interface RegionStore {
   regions: Region[];

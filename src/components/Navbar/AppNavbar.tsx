@@ -3,10 +3,10 @@ import { Bell, Moon, Plus, Search, Sun, UserCircle, Command } from "lucide-react
 import { Link } from "react-router-dom";
 import { useQuery } from "react-query";
 import { fetchNotifications } from "../../services/notifications";
-import { fetchRegions } from "../../services/regions";
+import { fetchRegions } from '@/features/regions/api';
 import { useThemeStore } from "../../stores/themeStore";
 import { useUiStore } from "../../stores/uiStore";
-import { useRegionStore } from "../../stores/regionStore";
+import { useRegionStore } from '@/features/regions/store';
 import { useMapStore } from "../../stores/mapStore";
 
 export function AppNavbar() {

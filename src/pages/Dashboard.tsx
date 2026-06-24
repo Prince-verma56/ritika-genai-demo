@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 import { DashboardSidebar } from "../components/Sidebar/DashboardSidebar";
-import { LeafletMap } from "../components/Map/LeafletMap";
+import { LeafletMap } from '@/components/map/LeafletMap';
 import { AnalyticsPanel } from "../components/RightPanel/AnalyticsPanel";
 import { DashboardBottomPanel } from "../components/BottomPanel/DashboardBottomPanel";
 import { ConfusionMatrix } from "../components/Modals/ConfusionMatrix";
 import { Skeleton } from "../components/shared/Skeleton";
-import { useLayers } from "../hooks/useLayers";
-import { useRegions } from "../hooks/useRegions";
-import { useRegionStore } from "../stores/regionStore";
+import { useLayers } from '@/features/layers/hooks/useLayers';
+import { useRegions } from '@/features/regions/hooks/useRegions';
+import { useRegionStore } from '@/features/regions/store';
 
 export function Dashboard() {
   const { data: regions = [], isLoading } = useRegions();

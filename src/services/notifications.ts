@@ -1,5 +1,5 @@
 import { api } from "./api";
-import type { NotificationItem } from "../types/domain";
+import type { NotificationItem } from '@/types/domain';
 
 export async function fetchNotifications() {
   const { data } = await api.get<NotificationItem[]>("/notifications");

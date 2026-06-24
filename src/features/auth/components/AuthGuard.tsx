@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from "react-router-dom";
-import { useAuthStore } from "../../stores/authStore";
+import { useAuthStore } from '@/features/auth/store';
 
 export function AuthGuard() {
   const token = useAuthStore((state) => state.token);

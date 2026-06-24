@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { LayerConfig } from "../types/domain";
+import type { LayerConfig } from '@/types/domain';
 
 interface LayerStore {
   layers: LayerConfig[];

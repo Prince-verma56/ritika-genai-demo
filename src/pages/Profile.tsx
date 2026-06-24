@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { LogOut, X } from "lucide-react";
 import { Button } from "../components/shared/Button";
 import { Card } from "../components/shared/Card";
-import { useAuthStore } from "../stores/authStore";
+import { useAuthStore } from '@/features/auth/store';
 import { useAuth } from "../hooks/useAuth";
 
 export function Profile() {

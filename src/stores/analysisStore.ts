@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { AnalysisJob } from "../types/domain";
+import type { AnalysisJob } from '@/types/domain';
 
 interface AnalysisStore {
   activeJob: AnalysisJob | null;

@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Project } from "../types/domain";
+import type { Project } from '@/types/domain';
 
 interface ProjectStore {
   projects: Project[];

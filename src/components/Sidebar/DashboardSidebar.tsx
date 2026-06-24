@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { BarChart3, CloudDownload, Compass, Database, Folder, Home, Layers, Map, Menu, Settings, SlidersHorizontal, type LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
-import type { Region } from "../../types/domain";
-import { useRegionStore } from "../../stores/regionStore";
-import { useUiStore } from "../../stores/uiStore";
-import { Button } from "../shared/Button";
-import { RegionList } from "./RegionList";
-import { LayerToggles } from "./LayerToggles";
+import type { Region } from '@/types/domain';
+import { useRegionStore } from '@/features/regions/store';
+import { useUiStore } from "@/stores/uiStore";
+import { Button } from "@/components/shared/Button";
+import { RegionList } from "@/features/regions/components/RegionList";
+import { LayerToggles } from "@/features/layers/components/LayerToggles";
 import { ModelPanel } from "./ModelPanel";
 
 const items: Array<[string, LucideIcon, string]> = [

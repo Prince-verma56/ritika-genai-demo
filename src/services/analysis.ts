@@ -1,5 +1,5 @@
 import { api } from "./api";
-import type { AnalysisJob, ChartBundle, Season } from "../types/domain";
+import type { AnalysisJob, ChartBundle, Season } from '@/types/domain';
 
 export interface AnalyzePayload {
   region: string;

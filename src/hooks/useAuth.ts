@@ -1,8 +1,8 @@
 import { useMutation } from "react-query";
-import { login, loginWithGoogle, register, updateProfile } from "../services/auth";
-import { useAuthStore } from "../stores/authStore";
+import { login, loginWithGoogle, register, updateProfile } from '@/features/auth/api';
+import { useAuthStore } from '@/features/auth/store';
 import { useToastStore } from "../stores/toastStore";
-import type { User } from "../types/domain";
+import type { User } from '@/types/domain';
 
 export function useAuth() {
   const setSession = useAuthStore((state) => state.setSession);

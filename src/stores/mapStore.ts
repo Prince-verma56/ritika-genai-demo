@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { BaseLayer } from "../types/domain";
+import type { BaseLayer } from '@/types/domain';
 
 type Tool = "none" | "draw" | "measure" | "inspect";
 

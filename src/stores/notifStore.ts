@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { NotificationItem } from "../types/domain";
+import type { NotificationItem } from '@/types/domain';
 
 interface NotifStore {
   notifications: NotificationItem[];

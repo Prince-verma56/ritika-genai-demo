@@ -1,5 +1,5 @@
-import { api } from "./api";
-import type { User } from "../types/domain";
+import { api } from "@/services/api";
+import type { User } from '@/types/domain';
 
 export interface AuthResponse {
   user: User;

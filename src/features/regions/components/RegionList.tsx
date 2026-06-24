@@ -1,8 +1,8 @@
 import { Building2, MapPin } from "lucide-react";
-import type { Region } from "../../types/domain";
-import { useMapStore } from "../../stores/mapStore";
-import { useRegionStore } from "../../stores/regionStore";
-import { formatArea } from "../../utils/formatters";
+import type { Region } from '@/types/domain';
+import { useMapStore } from "@/stores/mapStore";
+import { useRegionStore } from '@/features/regions/store';
+import { formatArea } from '@/utils/formatters';
 
 interface RegionListProps {
   regions: Region[];

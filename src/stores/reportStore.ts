@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Report } from "../types/domain";
+import type { Report } from '@/types/domain';
 
 interface ReportStore {
   reports: Report[];

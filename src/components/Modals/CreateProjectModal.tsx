@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "react-query";
 import { X } from "lucide-react";
 import { useUiStore } from "../../stores/uiStore";
 import { createProject } from "../../services/projects";
-import { fetchRegions } from "../../services/regions";
+import { fetchRegions } from '@/features/regions/api';
 import { Button } from "../shared/Button";
 import { Card } from "../shared/Card";
 

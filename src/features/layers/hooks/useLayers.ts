@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useQuery } from "react-query";
-import { fetchLayers } from "../services/layers";
-import { useLayerStore } from "../stores/layerStore";
+import { fetchLayers } from '@/features/layers/api';
+import { useLayerStore } from '@/features/layers/store';
 
 export function useLayers(region?: string, year?: number) {
   const setLayers = useLayerStore((state) => state.setLayers);

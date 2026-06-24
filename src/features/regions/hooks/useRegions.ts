@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useQuery } from "react-query";
-import { fetchRegions } from "../services/regions";
-import { useRegionStore } from "../stores/regionStore";
+import { fetchRegions } from '@/features/regions/api';
+import { useRegionStore } from '@/features/regions/store';
 
 export function useRegions() {
   const setRegions = useRegionStore((state) => state.setRegions);

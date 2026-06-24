@@ -7,10 +7,10 @@ import { Card } from "../components/shared/Card";
 import { Skeleton } from "../components/shared/Skeleton";
 import { fetchProjects, updateProject, deleteProject } from "../services/projects";
 import { useUiStore } from "../stores/uiStore";
-import { useRegionStore } from "../stores/regionStore";
-import { useRegions } from "../hooks/useRegions";
+import { useRegionStore } from '@/features/regions/store';
+import { useRegions } from '@/features/regions/hooks/useRegions';
 import { useToastStore } from "../stores/toastStore";
-import type { Project } from "../types/domain";
+import type { Project } from '@/types/domain';
 
 export function Projects() {
   const queryClient = useQueryClient();

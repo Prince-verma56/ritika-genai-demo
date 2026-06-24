@@ -1,9 +1,9 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { EarthVisual } from "../components/Map/EarthVisual";
+import { EarthVisual } from '@/components/map/EarthVisual';
 import { Button } from "../components/shared/Button";
 import { useAuth } from "../hooks/useAuth";
-import { useAuthStore } from "../stores/authStore";
+import { useAuthStore } from '@/features/auth/store';
 
 export function Login({ mode }: { mode: "login" | "register" }) {
   const [name, setName] = useState("Demo Analyst");

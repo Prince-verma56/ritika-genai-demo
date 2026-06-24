@@ -1,10 +1,10 @@
 import { Calendar, Database, PlayCircle } from "lucide-react";
-import type { Region } from "../../types/domain";
+import type { Region } from '@/types/domain';
 import { useAnalysis } from "../../hooks/useAnalysis";
 import { useAnalysisStore } from "../../stores/analysisStore";
-import { useRegionStore } from "../../stores/regionStore";
-import { formatArea, formatNumber, formatPercent } from "../../utils/formatters";
-import { lulcDotClasses } from "../../utils/lulcColors";
+import { useRegionStore } from '@/features/regions/store';
+import { formatArea, formatNumber, formatPercent } from '@/utils/formatters';
+import { lulcDotClasses } from '@/utils/lulcColors';
 import { Button } from "../shared/Button";
 import { Card } from "../shared/Card";
 import { ProgressBar } from "../shared/ProgressBar";

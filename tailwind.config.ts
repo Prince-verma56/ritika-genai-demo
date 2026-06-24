@@ -6,33 +6,66 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        surface: "var(--surface)",
-        card: "var(--card)",
         border: "var(--border)",
-        primary: "#2563EB",
-        secondary: "#14B8A6",
-        success: "#3FB950",
-        warning: "#D29922",
-        error: "#F85149",
+        input: "var(--input)",
+        ring: "var(--ring)",
+        background: "var(--background)",
         foreground: "var(--foreground)",
-        muted: "var(--muted)",
-        "primary-foreground": "#FFFFFF"
+        primary: {
+          DEFAULT: "var(--primary)",
+          foreground: "var(--primary-foreground)",
+        },
+        secondary: {
+          DEFAULT: "var(--secondary)",
+          foreground: "var(--secondary-foreground)",
+        },
+        destructive: {
+          DEFAULT: "var(--destructive)",
+          foreground: "var(--destructive-foreground)",
+        },
+        muted: {
+          DEFAULT: "var(--muted)",
+          foreground: "var(--muted-foreground)",
+        },
+        accent: {
+          DEFAULT: "var(--accent)",
+          foreground: "var(--accent-foreground)",
+        },
+        popover: {
+          DEFAULT: "var(--popover)",
+          foreground: "var(--popover-foreground)",
+        },
+        card: {
+          DEFAULT: "var(--card)",
+          foreground: "var(--card-foreground)",
+        },
+        surface: "var(--surface)",
+        elevated: "var(--elevated)",
+        success: "var(--success)",
+        warning: "var(--warning)",
+        danger: "var(--danger)",
       },
       borderRadius: {
-        card: "20px"
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
+        card: "12px",
       },
       fontFamily: {
         heading: ["Space Grotesk", "Inter", "sans-serif"],
         sans: ["Inter", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"]
+        mono: ["JetBrains Mono", "monospace"],
       },
       boxShadow: {
-        panel: "0 24px 80px rgba(0,0,0,0.24)"
+        panel: "0 8px 32px rgba(0,0,0,0.4)",
+        glow: "0 0 20px rgba(0, 229, 255, 0.5)",
+      },
+      backgroundImage: {
+        'space-gradient': 'radial-gradient(circle at center, #0B1020 0%, #050816 100%)',
       }
-    }
+    },
   },
-  plugins: []
+  plugins: [require("tailwindcss-animate")],
 };
 
 export default config;

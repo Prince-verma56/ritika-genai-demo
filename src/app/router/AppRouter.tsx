@@ -1,18 +1,18 @@
 import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { Dashboard } from "./pages/Dashboard";
-import { Landing } from "./pages/Landing";
-import { Login } from "./pages/Login";
-import { Register } from "./pages/Register";
-import { Projects } from "./pages/Projects";
-import { Reports } from "./pages/Reports";
-import { Settings } from "./pages/Settings";
-import { Profile } from "./pages/Profile";
-import { Navbar } from "./components/Navbar/Navbar";
-import { CreateProjectModal } from "./components/Modals/CreateProjectModal";
-import { useThemeStore } from "./stores/themeStore";
-import { AuthGuard } from "./components/shared/AuthGuard";
-import { ToastContainer } from "./components/shared/ToastContainer";
+import { Dashboard } from "@/pages/Dashboard";
+import { Landing } from "@/pages/Landing";
+import { Login } from "@/pages/Login";
+import { Register } from "@/pages/Register";
+import { Projects } from "@/pages/Projects";
+import { Reports } from "@/pages/Reports";
+import { Settings } from "@/pages/Settings";
+import { Profile } from "@/pages/Profile";
+import { Navbar } from "@/components/Navbar/Navbar";
+import { CreateProjectModal } from "@/components/Modals/CreateProjectModal";
+import { useThemeStore } from "@/stores/themeStore";
+import { AuthGuard } from '@/features/auth/components/AuthGuard';
+import { ToastContainer } from "@/components/shared/ToastContainer";
 
 const HIDE_NAVBAR_ROUTES = ["/login", "/register"];
 

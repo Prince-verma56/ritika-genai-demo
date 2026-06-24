@@ -2,7 +2,7 @@ import { Brain, ChartNoAxesCombined, FlaskConical, Lock, Play, type LucideIcon }
 import { useMutation } from "react-query";
 import { startAnalysis } from "../../services/analysis";
 import { useAnalysisStore } from "../../stores/analysisStore";
-import { useRegionStore } from "../../stores/regionStore";
+import { useRegionStore } from '@/features/regions/store';
 import { useUiStore } from "../../stores/uiStore";
 import { Button } from "../shared/Button";
 import { ProgressBar } from "../shared/ProgressBar";
